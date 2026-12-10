@@ -1,0 +1,1 @@
+{"description":"LP position planner for Solana DEX pools — fee income vs impermanent loss from live CoinGecko data","engines":{"node":">=20"},"license":"MIT","name":"solana-lp-planner","scripts":{"start":"node server.mjs"},"type":"module","version":"1.0.0"}

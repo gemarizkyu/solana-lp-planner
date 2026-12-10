@@ -1,0 +1,39 @@
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #0f172a; color: #e2e8f0; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+header h1 { margin: 0 0 4px; font-size: 2rem; }
+.sub { color: #94a3b8; margin: 0 0 20px; }
+.card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 18px; margin-bottom: 20px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+label { display: flex; flex-direction: column; gap: 6px; font-size: .85rem; color: #94a3b8; }
+input, select { padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #e2e8f0; font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 16px; }
+button[type="submit"] { background: #22c55e; color: #052e16; border: 0; border-radius: 8px; padding: 12px 20px; font-weight: 700; font-size: 1rem; cursor: pointer; }
+button[type="submit"]:disabled { opacity: .5; cursor: wait; }
+.chip { background: #334155; color: #e2e8f0; border: 0; border-radius: 999px; padding: 6px 12px; cursor: pointer; margin: 2px; }
+.examples { color: #94a3b8; font-size: .9rem; }
+.status { color: #facc15; min-height: 1.2em; margin: 12px 0 0; }
+.meta { color: #94a3b8; font-size: .9rem; }
+table { width: 100%; border-collapse: collapse; background: #1e293b; border-radius: 12px; overflow: hidden; margin-bottom: 20px; font-size: .92rem; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #334155; }
+th { color: #94a3b8; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+td:nth-child(n+3) { text-align: right; }
+tr.best-row td { background: #14532d55; }
+.pos { color: #4ade80; }
+.neg { color: #f87171; }
+.pool-card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+.pool-card.best { border-color: #22c55e; }
+.pool-card h3 { margin: 0 0 6px; }
+.badge { background: #22c55e; color: #052e16; font-size: .75rem; padding: 3px 8px; border-radius: 999px; vertical-align: middle; }
+.addr code { word-break: break-all; color: #94a3b8; font-size: .85rem; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 12px 0; }
+.stats div { background: #0f172a; border-radius: 8px; padding: 10px 12px; }
+.stats dt { color: #94a3b8; font-size: .8rem; }
+.stats dd { margin: 4px 0 0; font-size: 1.05rem; }
+.flags { color: #facc15; margin: 8px 0 0; padding-left: 18px; }
+.ok { color: #4ade80; }
+details summary { cursor: pointer; font-weight: 600; }
+footer { color: #64748b; font-size: .85rem; margin-top: 28px; }
+a { color: #4ade80; }
+@media (max-width: 640px) { table { font-size: .8rem; } th, td { padding: 8px; } }

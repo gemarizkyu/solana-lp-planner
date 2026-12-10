@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solana LP Planner — Fee vs Impermanent Loss</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>Solana LP Planner</h1>
+    <p class="sub">Fee income vs impermanent loss untuk pool DEX Solana — dari data live CoinGecko &amp; Solana RPC. Bukan saran investasi; alat ukur risiko.</p>
+  </header>
+
+  <section class="card">
+    <form id="plan-form">
+      <div class="grid">
+        <label>Token A
+          <input id="token-a" value="SOL" placeholder="SOL atau mint address" autocomplete="off">
+        </label>
+        <label>Token B
+          <input id="token-b" value="USDC" placeholder="USDC atau mint address" autocomplete="off">
+        </label>
+        <label>Posisi (USD)
+          <input id="size" type="number" min="10" step="10" value="1000">
+        </label>
+        <label>Horizon
+          <select id="days">
+            <option value="7">7 hari</option>
+            <option value="14">14 hari</option>
+            <option value="30" selected>30 hari</option>
+          </select>
+        </label>
+        <label>Fee tier
+          <select id="fee">
+            <option value="0.01">0.01% (CLMM rapat)</option>
+            <option value="0.05">0.05%</option>
+            <option value="0.25" selected>0.25% (Raydium AMM)</option>
+            <option value="1">1%</option>
+          </select>
+        </label>
+      </div>
+      <div class="actions">
+        <button type="submit" id="run-btn">Hitung rencana LP</button>
+        <span class="examples">Contoh:
+          <button type="button" class="chip" data-a="SOL" data-b="USDC">SOL/USDC</button>
+          <button type="button" class="chip" data-a="JUP" data-b="USDC">JUP/USDC</button>
+          <button type="button" class="chip" data-a="BONK" data-b="SOL">BONK/SOL</button>
+          <button type="button" class="chip" data-a="RAY" data-b="SOL">RAY/SOL</button>
+        </span>
+      </div>
+    </form>
+    <p id="status" class="status" aria-live="polite"></p>
+  </section>
+
+  <section id="results" hidden>
+    <h2 id="pair-title"></h2>
+    <p id="meta" class="meta"></p>
+
+    <table id="compare">
+      <thead>
+        <tr><th>Pool</th><th>DEX</th><th>Likuiditas</th><th>Vol 24j</th><th>Fee APR</th><th>Fee (horizon)</th><th>IL (horizon)</th><th>Net (horizon)</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <div id="pool-cards"></div>
+
+    <details class="card">
+      <summary>Asumsi &amp; sumber data</summary>
+      <ul id="assumptions"></ul>
+      <p class="meta">Market data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko</a>. Solana data from public Solana RPC. Pool DEX diverifikasi onchain lewat pemilik program pool.</p>
+    </details>
+  </section>
+
+  <footer>
+    <p>Solana LP Planner — CoinGecko × Superteam “Long Tail” hackathon, track Trading &amp; Financial Markets (Des 2026).
+    <a href="https://github.com/gemarizkyu/solana-lp-planner">GitHub</a> · Read-only: tanpa wallet, tanpa tanda tangan, tanpa transaksi.</p>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
